@@ -36,7 +36,7 @@ export function useCreateDonation() {
   return useMutation({
     mutationFn: (payload: CreateDonationForm) => createDonation(payload),
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: donationKeys.lists() });
+      qc.invalidateQueries({ queryKey: donationKeys.all });
       // FIX: keep homepage stat counts fresh
       qc.invalidateQueries({ queryKey: ['stats'] });
       toast.success('ลงประกาศสิ่งของบริจาคสำเร็จ!');
