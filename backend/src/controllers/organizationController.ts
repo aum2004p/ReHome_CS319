@@ -28,7 +28,7 @@ export async function getAllOrganizations(req: Request, res: Response, next: Nex
 
 export async function getOrganizationById(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const org = await prisma.organization.findUnique({
@@ -79,7 +79,7 @@ export async function createOrganization(req: Request, res: Response, next: Next
 
 export async function updateOrganization(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const body = req.body as UpdateOrganizationDto;
@@ -108,7 +108,7 @@ export async function updateOrganization(req: Request, res: Response, next: Next
 
 export async function deleteOrganization(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const existing = await prisma.organization.findUnique({ where: { id } });

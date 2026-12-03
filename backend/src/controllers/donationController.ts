@@ -54,7 +54,7 @@ export async function getAllDonations(req: Request, res: Response, next: NextFun
 
 export async function getDonationById(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const donation = await prisma.donation.findUnique({
@@ -107,7 +107,7 @@ export async function createDonation(req: Request, res: Response, next: NextFunc
 
 export async function updateDonation(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const body = req.body as UpdateDonationDto;
@@ -139,7 +139,7 @@ export async function updateDonation(req: Request, res: Response, next: NextFunc
 
 export async function deleteDonation(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const existing = await prisma.donation.findUnique({ where: { id } });

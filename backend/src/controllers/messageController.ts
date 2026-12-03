@@ -19,7 +19,7 @@ async function isParticipant(matchId: number, userId: number): Promise<boolean> 
 
 export async function getMessagesByMatch(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const matchId = parseInt(req.params.matchId);
+    const matchId = parseInt(String(req.params.matchId));
     if (isNaN(matchId)) { res.status(400).json({ success: false, error: 'matchId ไม่ถูกต้อง' }); return; }
 
     const caller = (req as Request & { user?: AuthUser }).user!;

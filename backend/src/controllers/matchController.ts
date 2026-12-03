@@ -56,7 +56,7 @@ export async function getAllMatches(req: Request, res: Response, next: NextFunct
 
 export async function getMatchById(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const caller = (req as Request & { user?: AuthUser }).user!;
@@ -156,7 +156,7 @@ export async function createMatch(req: Request, res: Response, next: NextFunctio
 
 export async function updateMatch(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const body    = req.body as UpdateMatchDto;
@@ -249,7 +249,7 @@ export async function updateMatch(req: Request, res: Response, next: NextFunctio
 
 export async function deleteMatch(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const caller  = (req as Request & { user?: AuthUser }).user!;

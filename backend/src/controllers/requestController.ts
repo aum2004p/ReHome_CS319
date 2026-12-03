@@ -55,7 +55,7 @@ export async function getAllRequests(req: Request, res: Response, next: NextFunc
 
 export async function getRequestById(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const request = await prisma.request.findUnique({
@@ -108,7 +108,7 @@ export async function createRequest(req: Request, res: Response, next: NextFunct
 
 export async function updateRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const body = req.body as UpdateRequestDto;
@@ -137,7 +137,7 @@ export async function updateRequest(req: Request, res: Response, next: NextFunct
 
 export async function deleteRequest(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     if (isNaN(id)) { res.status(400).json({ success: false, error: 'ID ไม่ถูกต้อง' }); return; }
 
     const existing = await prisma.request.findUnique({ where: { id } });
