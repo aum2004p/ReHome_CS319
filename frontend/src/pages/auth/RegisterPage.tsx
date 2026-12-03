@@ -93,6 +93,7 @@ export default function RegisterPage() {
                 {form.role === 'ORGANIZATION' ? 'ชื่อองค์กร / มูลนิธิ' : 'ชื่อ-นามสกุล'} *
               </label>
               <input
+                autoComplete="name"
                 className={`input ${errors.name ? 'border-red-400 focus:ring-red-300/40' : ''}`}
                 placeholder={form.role === 'ORGANIZATION' ? 'มูลนิธิ...' : 'ชื่อ นามสกุล'}
                 value={form.name}
@@ -106,6 +107,7 @@ export default function RegisterPage() {
               <label className="label">อีเมล *</label>
               <input
                 type="email"
+                autoComplete="email"
                 className={`input ${errors.email ? 'border-red-400 focus:ring-red-300/40' : ''}`}
                 placeholder="your@email.com"
                 value={form.email}
@@ -119,6 +121,7 @@ export default function RegisterPage() {
               <label className="label">เบอร์โทร <span className="text-gray-400 font-normal">(ไม่บังคับ)</span></label>
               <input
                 type="tel"
+                autoComplete="tel"
                 className="input"
                 placeholder="08x-xxx-xxxx"
                 value={form.phone}
@@ -132,6 +135,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <input
                   type={showPass ? 'text' : 'password'}
+                  autoComplete="new-password"
                   className={`input pr-11 ${errors.password ? 'border-red-400 focus:ring-red-300/40' : ''}`}
                   placeholder="อย่างน้อย 6 ตัวอักษร"
                   value={form.password}
@@ -150,6 +154,7 @@ export default function RegisterPage() {
               <label className="label">ยืนยันรหัสผ่าน *</label>
               <input
                 type={showPass ? 'text' : 'password'}
+                autoComplete="new-password"
                 className={`input ${errors.confirmPassword ? 'border-red-400 focus:ring-red-300/40' : ''}`}
                 placeholder="••••••••"
                 value={form.confirmPassword}
