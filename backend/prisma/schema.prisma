@@ -1,0 +1,187 @@
+// ReHome - Donation Matching Platform
+// Prisma Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────
+
+enum UserRole {
+  DONOR
+  ORGANIZATION
+  ADMIN
+}
+
+enum DonationStatus {
+  AVAILABLE
+  PENDING
+  MATCHED
+  DELIVERED
+  CANCELLED
+}
+
+enum RequestStatus {
+  OPEN
+  PARTIALLY_FULFILLED
+  FULFILLED
+  CLOSED
+}
+
+enum MatchStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DELIVERED
+}
+
+enum ItemCategory {
+  CLOTHING
+  FURNITURE
+  ELECTRONICS
+  BOOKS
+  FOOD
+  TOYS
+  MEDICAL
+  SCHOOL_SUPPLIES
+  HOUSEHOLD
+  OTHER
+}
+
+// ─────────────────────────────────────────────────────────────
+// Models
+// ─────────────────────────────────────────────────────────────
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  phone        String?
+  role         UserRole @default(DONOR)
+  avatarUrl    String?
+  passwordHash String   // bcrypt hash — required for all users
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  donations     Donation[]
+  organizations Organization[]
+  sentMessages  Message[]      @relation("SentMessages")
+  recvMessages  Message[]      @relation("ReceivedMessages")
+
+  @@unique([id, email])
+}
+
+model Organization {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  name        String
+  description String?
+  address     String
+  province    String
+  phone       String
+  logoUrl     String?
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  requests Request[]
+  matches  Match[]
+
+  @@unique([id, userId])
+}
+
+model Donation {
+  id          Int            @id @default(autoincrement())
+  userId      Int
+  title       String
+  description String
+  category    ItemCategory
+  quantity    Int            @default(1)
+  condition   String
+  imageUrl    String?
+  province    String
+  status      DonationStatus @default(AVAILABLE)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  matches Match[]
+
+  @@unique([id, userId])
+}
+
+model Request {
+  id             Int           @id @default(autoincrement())
+  organizationId Int
+  title          String
+  description    String
+  category       ItemCategory
+  quantityNeeded Int           @default(1)
+  province       String
+  status         RequestStatus @default(OPEN)
+  urgency        Int           @default(1) // 1=low, 2=medium, 3=high
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  matches      Match[]
+
+  @@unique([id, organizationId])
+}
+
+model Match {
+  id             Int         @id @default(autoincrement())
+  donationId     Int
+  requestId      Int
+  organizationId Int
+  status         MatchStatus @default(PENDING)
+  note           String?
+  proofImageUrl  String?
+  deliveredAt    DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  donation     Donation     @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  request      Request      @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  messages     Message[]
+  deliveryProof DeliveryProof?
+
+  @@unique([donationId, requestId])
+}
+
+model Message {
+  id         Int      @id @default(autoincrement())
+  matchId    Int
+  senderId   Int
+  receiverId Int
+  content    String
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  match    Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  sender   User  @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User  @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([id, matchId])
+}
+
+model DeliveryProof {
+  id          Int      @id @default(autoincrement())
+  matchId     Int      @unique
+  imageUrl    String
+  note        String?
+  confirmedAt DateTime @default(now())
+
+  match Match @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@unique([id, matchId])
+}
