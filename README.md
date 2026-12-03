@@ -69,10 +69,10 @@ cp .env.example .env
 ```bash
 cd backend
 npm install
-npm run db:generate      # generate Prisma client
-npm run db:migrate       # สร้างตาราง
-npm run db:seed          # ใส่ข้อมูล demo
-npm run dev              # รัน API server ที่ port 3001
+npx prisma generate       # generate Prisma client
+npx prisma migrate deploy # สร้างตาราง
+npm run db:seed           # ใส่ข้อมูล demo
+npm run dev               # รัน API server ที่ port 3001
 ```
 
 ### 3. ติดตั้ง Frontend
@@ -87,20 +87,21 @@ npm run dev              # รัน Vite dev server ที่ port 5173
 
 ---
 
-## Demo Users (ระบบ Demo ไม่มี Authentication จริง)
+## ระบบสมาชิก (Authentication)
 
-เปลี่ยน user ได้ผ่าน dropdown มุมบนขวา:
+ระบบมี Authentication จริง (JWT) — สมัครสมาชิก / เข้าสู่ระบบผ่านหน้า Login
 
-| ชื่อ | บทบาท | หมายเหตุ |
-|------|-------|----------|
-| ผู้ดูแลระบบ ReHome | ADMIN | เข้าถึงได้ทุกอย่าง |
-| ณัฐริกา บุญส่ง | DONOR | ผู้บริจาค (default) |
-| นภา รักษ์ดี | DONOR | ผู้บริจาค |
-| มูลนิธิบ้านเล็ก | ORGANIZATION | organizationId: 1 |
-| ศูนย์ฝึกอาชีพสมัยใหม่ | ORGANIZATION | organizationId: 2 |
-| บ้านความหวัง | ORGANIZATION | organizationId: 3 |
-| มูลนิธิเด็กเชียงใหม่ | ORGANIZATION | organizationId: 4 |
-| กลุ่มช่วยเหลือโคราช | ORGANIZATION | organizationId: 5 |
+สมัครได้ 2 บทบาท: **ผู้บริจาค (DONOR)** และ **องค์กร (ORGANIZATION)**
+
+บัญชีทดสอบหลังรัน seed:
+
+| Email | Password | บทบาท |
+|-------|----------|-------|
+| admin@rehome.th | admin1234 | ADMIN |
+| nattharika.boon@bumail.net | aum1234 | DONOR |
+| org.banlek@gmail.com | org12345 | ORGANIZATION |
+
+ดูบัญชีทดสอบทั้งหมดได้ที่ `README-INSTALL.md`
 
 ---
 
@@ -142,6 +143,12 @@ MATCHED   → (delivery confirmed)      → DELIVERED
 
 ## หมายเหตุ
 
-- ระบบ Authentication เป็น Demo เท่านั้น (ใช้ header `x-user-id`) — ไม่ใช่ระบบ production
-- รูปภาพถูก compress และเก็บเป็น base64 ใน DB (ไม่ใช่ external storage)
-- สำหรับ production จริง ควรเปลี่ยนเป็น JWT และ object storage (S3/Cloudflare R2)
+- ระบบ Authentication ใช้ JWT จริง (login/register ผ่าน API)
+- รูปภาพถูก compress และเก็บเป็น base64 ใน DB (ไม่ใช้ external storage)
+- สำหรับ production จริง ควรเปลี่ยนเป็น object storage (S3/Cloudflare R2)
+
+## ลิงก์ Production (Deploy)
+
+- **Frontend:** https://re-home-cs319-two.vercel.app
+- **Backend API:** https://rehome-backend-rgc5.onrender.com/api
+- **Database:** PostgreSQL บน Render (ออนไลน์ตลอด)
