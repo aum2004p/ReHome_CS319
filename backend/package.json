@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
     "build": "tsc",
-    "start": "npx prisma migrate deploy && npx ts-node prisma/seed.ts; node dist/server.js",
+    "start": "npx prisma migrate deploy && (npx ts-node prisma/seed.ts || echo 'Seed skipped'); node dist/server.js",
     "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "ts-node prisma/seed.ts",
