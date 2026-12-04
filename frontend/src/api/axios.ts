@@ -4,7 +4,7 @@ import { useAppStore } from '../store/useAppStore';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL ?? '/api',
   headers: { 'Content-Type': 'application/json' },
-  timeout: 10000,
+  timeout: 90000, // 90s — รองรับ Render free tier cold start (~60s)
 });
 
 // แนบ JWT token ทุก request
